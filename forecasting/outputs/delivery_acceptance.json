@@ -1,0 +1,116 @@
+{
+  "phase": "3",
+  "status": "Completed",
+  "tasks_completed": [
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.7",
+    "3.8"
+  ],
+  "notebook_code_cells": 22,
+  "notebook_error_outputs": 0,
+  "notebook_embedded_figures": 10,
+  "exported_charts": 10,
+  "chart_files": 20,
+  "independent_model_checks_passed": 106,
+  "independent_data_checks_passed": 46,
+  "weather_integrity_checks_passed": 18,
+  "selected_model": "LSTM",
+  "test_selected_mae_reduction_percent": 33.474742728346726,
+  "phase4_phase5_status": "Separate project tasks; exploratory weather comparison and numerical handoffs supplied, no tariff engine/dashboard/liveLLM completion claimed.",
+  "artifact_checks": [
+    {
+      "name": "all_required_deliverables_present",
+      "passed": true
+    },
+    {
+      "name": "all_notebook_code_cells_executed",
+      "passed": true
+    },
+    {
+      "name": "notebook_no_error_outputs",
+      "passed": true
+    },
+    {
+      "name": "notebook_embeds_all10_figures",
+      "passed": true
+    },
+    {
+      "name": "html_contains10_embedded_figures",
+      "passed": true
+    },
+    {
+      "name": "html_embedded_figure_1_matches_export",
+      "passed": true
+    },
+    {
+      "name": "html_embedded_figure_2_matches_export",
+      "passed": true
+    },
+    {
+      "name": "html_embedded_figure_3_matches_export",
+      "passed": true
+    },
+    {
+      "name": "html_embedded_figure_4_matches_export",
+      "passed": true
+    },
+    {
+      "name": "html_embedded_figure_5_matches_export",
+      "passed": true
+    },
+    {
+      "name": "html_embedded_figure_6_matches_export",
+      "passed": true
+    },
+    {
+      "name": "html_embedded_figure_7_matches_export",
+      "passed": true
+    },
+    {
+      "name": "html_embedded_figure_8_matches_export",
+      "passed": true
+    },
+    {
+      "name": "html_embedded_figure_9_matches_export",
+      "passed": true
+    },
+    {
+      "name": "html_embedded_figure_10_matches_export",
+      "passed": true
+    },
+    {
+      "name": "20_high_resolution_exports_present",
+      "passed": true
+    },
+    {
+      "name": "all_python_sources_parse",
+      "passed": true
+    },
+    {
+      "name": "all5methods_and2populations_in2partitions",
+      "passed": true
+    },
+    {
+      "name": "600_per_horizon_metric_rows",
+      "passed": true
+    },
+    {
+      "name": "independent_model_acceptance.json_passed",
+      "passed": true
+    },
+    {
+      "name": "independent_data_protocol_audit.json_passed",
+      "passed": true
+    },
+    {
+      "name": "all8_wbs_tasks_have_completion_evidence",
+      "passed": true
+    }
+  ],
+  "all_artifact_checks_passed": true
+}

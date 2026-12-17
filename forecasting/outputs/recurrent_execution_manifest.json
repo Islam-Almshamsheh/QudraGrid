@@ -1,0 +1,40 @@
+{
+  "status": "Both recurrent models fitted, selected, reloaded, held-out tested after shared freeze, and historical demonstration inference completed",
+  "finished_utc": "2026-12-05T19:31:42.152336+00:00",
+  "torch_version": "2.15.0+cpu",
+  "models": [
+    "GRU",
+    "LSTM"
+  ],
+  "trials_per_model": 3,
+  "train_origins": 735,
+  "validation_origins": 92,
+  "input_shape": [
+    735,
+    28,
+    9
+  ],
+  "future_calendar_shape": [
+    735,
+    30,
+    7
+  ],
+  "target_shape": [
+    735,
+    30
+  ],
+  "train_only_scaling": true,
+  "training_target_mask": "target_original_only=True",
+  "target_scaler_original_only": true,
+  "selection_metric": "validation_original_only_mae_kwh",
+  "validation_original_label_count": 2654,
+  "fit_does_not_open_test": true,
+  "reference_urls": [
+    "https://docs.pytorch.org/docs/2.15/generated/torch.nn.GRU.html",
+    "https://docs.pytorch.org/docs/2.15/generated/torch.nn.LSTM.html",
+    "https://docs.pytorch.org/docs/2.15/generated/torch.nn.HuberLoss.html"
+  ],
+  "code_sha256": "b7db1afe1035d64269698459a1d426af4382692c8a2908d38ee71381522ca077",
+  "test_execution_summary": "recurrent_test_summary.json",
+  "freeze_and_inference_audit": "recurrent_final_audit.json"
+}

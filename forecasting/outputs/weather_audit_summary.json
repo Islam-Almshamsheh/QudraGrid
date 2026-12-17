@@ -1,0 +1,51 @@
+{
+  "status": "Weather integrity audit complete; as-of forecasting provenance unresolved",
+  "source_hourly_rows": 34608,
+  "source_daily_rows": 1442,
+  "source_start_utc_label": "2006-12-16 00:00:00",
+  "source_end_utc_label": "2010-11-26 23:00:00",
+  "raw_clean_numeric_values_identical": true,
+  "electricity_rows_in_source_and_merge": 2075259,
+  "electricity_timestamp_start": "2006-12-16 17:24:00",
+  "electricity_timestamp_end": "2010-11-26 21:02:00",
+  "unchanged_base_columns": 11,
+  "base_mismatched_cells": 0,
+  "merged_weather_missing_cells": 0,
+  "merged_weather_unshifted_hour_mismatched_cells": 0,
+  "weather_unique_hours_in_electricity_merge": 34589,
+  "summary_statistics_matching_rounded_3dp": 48,
+  "summary_statistics_checked": 48,
+  "timezone_diagnostic_max_absolute_reproduction_error": 2.7755575615628914e-16,
+  "candidate_weather_origin_rows": 1442,
+  "candidate_weather_complete_origin_rows": 1429,
+  "candidate_weather_minimum_event_lag_days": 7,
+  "candidate_status": "Retrospective delayed-weather candidates only; not certified historical issue-time inputs",
+  "source_clock_rule": "Preserve electricity source clock labels. The supplied merge aligns identical naive hour labels to utc_hour. Do not infer or select a timezone from correlation.",
+  "historical_weather_provenance": {
+    "provider": "Not established from the CSVs; column names resemble the Open-Meteo schema, which is an inference only",
+    "coordinates": "not supplied",
+    "source_product_model": "not supplied",
+    "retrieval_url_and_timestamp": "not supplied",
+    "units_metadata": "not supplied",
+    "historical_publication_or_revision_vintages": "not supplied",
+    "forecast_issue_times": "not supplied",
+    "asof_availability_certified": false
+  },
+  "recommendation": "Proceed with the primary consumption/calendar Phase 3 models. Keep weather as a separate Phase 4 experiment; any use of these candidates must disclose unverified source/timezone/vintage provenance, and cannot establish production-as-of forecasting benefit.",
+  "tariff_files": {
+    "bracket_rows": 5,
+    "test_vector_rows": 9,
+    "internal_arithmetic_cases": 18,
+    "all_internal_checks_passed": true,
+    "official_rule_verification": "Not performed; supplied verified_date and booklet label are provenance claims, not independent confirmation"
+  },
+  "validation": {
+    "checks": 18,
+    "passed": 18,
+    "all_passed": true
+  },
+  "official_reference_urls": [
+    "https://open-meteo.com/en/docs/historical-weather-api",
+    "https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption"
+  ]
+}

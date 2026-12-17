@@ -1,0 +1,116 @@
+{
+  "description": "Read-only verification of frozen original results, expanded trial log and 18 depth/seed trials",
+  "models_trained_in_this_audit": 0,
+  "historical_test_used_for_new_tuning": false,
+  "passed": 19,
+  "total": 19,
+  "failed": [],
+  "checks": [
+    {
+      "check": "original SHA256SUMS all files match",
+      "passed": true,
+      "detail": "247/247"
+    },
+    {
+      "check": "all frozen model and protocol artifacts match selection snapshot",
+      "passed": true,
+      "detail": "10 files"
+    },
+    {
+      "check": "frozen selected model remains LSTM",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "training label count",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "validation label count",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "development partitions strictly chronological and distinct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no test rows in development experiment metadata",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "tabular feature vector exactly 23",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "tabular train and validation row order and targets align",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "historical tabular features remain fixed across all horizons at each origin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all 20 canonical metrics independently re-computed",
+      "passed": true,
+      "detail": "max abs difference 4.44e-16"
+    },
+    {
+      "check": "original independent model acceptance record",
+      "passed": true,
+      "detail": "106/106 historical checks"
+    },
+    {
+      "check": "depth grid exactly 18 unique completed trials",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "depth grid covers complete GRU/LSTM x 1,2,3 layers x seeds 1703/1704/1705",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all 18 depth prediction exports align and reproduce validation metrics",
+      "passed": true,
+      "detail": "18/18"
+    },
+    {
+      "check": "development data copied into algorithm package are identical to original",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "extended experiment log has 53 unique records",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no TabPFN completed trial claimed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all 18 saved depth checkpoints reload and reproduce validation predictions",
+      "passed": true,
+      "detail": "18/18, largest difference 2.43e-06 kWh"
+    }
+  ],
+  "original_manifest_file_count": 247,
+  "original_freeze_sha256": "c072efc5a41d4285d04ad93748f314aea27bedaff0573683a8c9e23754b2951c",
+  "archived_test_evaluation_is_historical_not_fresh": true,
+  "depth_trial_count": 18,
+  "max_depth_checkpoint_reload_difference_kwh": 2.4328578049903626e-06,
+  "documentation_disclosures": [
+    "All new model choices must be based on development data only.",
+    "Existing test results are already disclosed and cannot function as a new untouched holdout.",
+    "Extended LightGBM/TabM logs do not include their original training checkpoints and full per-trial validation predictions in provided evidence; logged metrics are not independently reproducible from exports.",
+    "One-layer same-seed LSTM rerun differs from an earlier recorded run; environment and stochastic training can affect results."
+  ]
+}

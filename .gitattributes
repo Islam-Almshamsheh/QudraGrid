@@ -1,0 +1,27 @@
+# Binary artifacts: keep checkpoint, notebook outputs, and office files byte-for-byte.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.xlsx binary
+*.zip binary
+*.gz binary
+*.npz binary
+*.npy binary
+*.pt binary
+*.pth binary
+*.joblib binary
+*.pkl binary
+*.cbm binary
+*.ipynb text
+*.py text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+
+# CRITICAL: original Phase 3 checksums depend on exact source bytes.
+# Disable Git line-ending transformations for the entire verified research archive.
+/research/phase3/** -text

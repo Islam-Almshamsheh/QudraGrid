@@ -1,0 +1,23 @@
+{
+  "canonical_prediction_keys_identical": true,
+  "all30outputs_per_origin": true,
+  "independently_computed_metrics": true,
+  "all_predictions_finite_nonnegative": true,
+  "freeze_model_and_protocol_hashes_unchanged": true,
+  "selected_model_unchanged_after_test": true,
+  "primary_and_original_only_separate": true,
+  "scenario_aggregation_before_percentiles": true,
+  "scenario_ranges_not_mislabeled_intervals": true,
+  "checksums": {
+    "models/xgboost/model.json": true,
+    "models/tabarena/selected_tabarena_wrapper.joblib": true,
+    "models/tabarena/selected_catboost.cbm": true,
+    "models/gru/weights.pt": true,
+    "models/lstm/weights.pt": true,
+    "models/gru/scaler.json": true,
+    "models/lstm/scaler.json": true,
+    "models/weather_exploratory/model.json": true,
+    "config/forecasting_protocol.json": true,
+    "config/feature_dictionary.json": true
+  }
+}

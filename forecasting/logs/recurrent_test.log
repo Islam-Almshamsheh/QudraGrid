@@ -1,0 +1,32 @@
+{
+  "GRU": {
+    "mae_kwh": 3.587043539900851,
+    "rmse_kwh": 4.428260837644178,
+    "original_only_mae_kwh": 3.50707270301468,
+    "original_only_rmse_kwh": 4.329851671627543,
+    "primary_prediction_count": 2610,
+    "original_only_prediction_count": 2500,
+    "origins": 87,
+    "prediction_count": 2610,
+    "selection_completed_utc": "2026-12-05T19:31:37.780656+00:00",
+    "test_prediction_utc": "2026-12-05T19:33:28.003767+00:00",
+    "model_weights_sha256": "d00c47ce6e4019497a57ecbfb91c5eae8db20554ba9249ad33982dbe1b5e5b6e",
+    "test_dataset_sha256": "3e67025d9e4c8a5662c546f5794a2604a1971c089f47aefb3d7b4e435a6c3f3f",
+    "no_test_tuning": true
+  },
+  "LSTM": {
+    "mae_kwh": 3.648017971328181,
+    "rmse_kwh": 4.55315941039866,
+    "original_only_mae_kwh": 3.542406585026253,
+    "original_only_rmse_kwh": 4.420814939946902,
+    "primary_prediction_count": 2610,
+    "original_only_prediction_count": 2500,
+    "origins": 87,
+    "prediction_count": 2610,
+    "selection_completed_utc": "2026-12-05T19:31:42.133313+00:00",
+    "test_prediction_utc": "2026-12-05T19:33:28.018102+00:00",
+    "model_weights_sha256": "1bf9a910c98d06d82d9a4ee454b7a82bc3e5a93f98ce34476b523b7138e6c3b9",
+    "test_dataset_sha256": "3e67025d9e4c8a5662c546f5794a2604a1971c089f47aefb3d7b4e435a6c3f3f",
+    "no_test_tuning": true
+  }
+}

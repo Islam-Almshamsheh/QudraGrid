@@ -1,0 +1,48 @@
+{
+  "selection_frozen_at_utc": "2026-12-05T19:33:18.636190+00:00",
+  "selected_model": "LSTM",
+  "all_weights_and_scalers_match_freeze": true,
+  "test_predictions_after_selection_freeze": true,
+  "test_origins": 87,
+  "primary_test_predictions_per_model": 2610,
+  "original_test_predictions_per_model": 2500,
+  "hyperparameters_changed_after_test": false,
+  "models": {
+    "GRU": {
+      "artifact_hashes": {
+        "weights.pt": {
+          "sha256": "d00c47ce6e4019497a57ecbfb91c5eae8db20554ba9249ad33982dbe1b5e5b6e",
+          "matches_frozen_hash": true
+        },
+        "scaler.json": {
+          "sha256": "72d36232e8cd37d8a03da460e6248674b1bdace05ca07deb416ed35f700ac185",
+          "matches_frozen_hash": true
+        }
+      },
+      "test_prediction_utc": "2026-12-05T19:33:28.003767+00:00",
+      "inference_rows": 30,
+      "inference_origin": "2010-11-25",
+      "inference_first_target": "2010-11-26",
+      "inference_last_target": "2010-12-25",
+      "inference_total_kwh": 1017.8948212752163
+    },
+    "LSTM": {
+      "artifact_hashes": {
+        "weights.pt": {
+          "sha256": "1bf9a910c98d06d82d9a4ee454b7a82bc3e5a93f98ce34476b523b7138e6c3b9",
+          "matches_frozen_hash": true
+        },
+        "scaler.json": {
+          "sha256": "72d36232e8cd37d8a03da460e6248674b1bdace05ca07deb416ed35f700ac185",
+          "matches_frozen_hash": true
+        }
+      },
+      "test_prediction_utc": "2026-12-05T19:33:28.018102+00:00",
+      "inference_rows": 30,
+      "inference_origin": "2010-11-25",
+      "inference_first_target": "2010-11-26",
+      "inference_last_target": "2010-12-25",
+      "inference_total_kwh": 1019.8728377535062
+    }
+  }
+}

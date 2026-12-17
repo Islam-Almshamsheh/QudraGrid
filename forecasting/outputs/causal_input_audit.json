@@ -1,0 +1,16 @@
+{
+  "source_rows": 2075259,
+  "calendar_days": 1442,
+  "eligible_95pct_days": 1417,
+  "estimated_minutes_on_eligible_days": 311,
+  "eligible_days_with_any_estimate": 59,
+  "days_input_total_changed_by_causal_reconstruction": 58,
+  "max_absolute_input_change_kwh": 0.3279500000000013,
+  "max_carry_minutes_on_eligible_days": 70.0,
+  "additional_days_excluded_by_72_minute_cap": 0,
+  "source_cleaning_code_found": false,
+  "original_cleaning_causality_certified": false,
+  "forecast_input_reconstruction_causal": true,
+  "targets_unchanged": true,
+  "estimated_label_caveat": "95%-eligible targets may contain the original estimates; report 100%-original target-day sensitivity, not a claim of fully observed ground truth."
+}

@@ -1,0 +1,19 @@
+check,passed,evidence
+raw_clean_same_row_count,True,raw=34608; clean=34608
+raw_clean_same_numeric_values,True,Exact parsed numeric equality across all eight weather variables.
+raw_clean_same_timestamps,True,Formatting/name changed; parsed timestamps are identical.
+unique_hourly_timestamps,True,duplicates=0
+continuous_hourly_index,True,expected=34608; actual=34608
+weather_no_missing_numeric_values,True,missing=0
+weather_humidity_and_cloud_0_to_100,True,Schema-level range check; no claim of source/unit verification.
+weather_precipitation_and_wind_nonnegative,True,No negative precipitation or wind values.
+merged_base_columns_present,True,All authoritative electricity and quality-flag columns are present.
+merged_row_count_preserved,True,source=2075259; merged=2075259
+merged_base_values_preserved,True,mismatched cells=0; tolerance=1e-12
+merged_weather_complete,True,missing weather cells=0
+merged_weather_uses_unshifted_clock_labels,True,Each minute matches the weather row at the same naive clock-hour label; this is not proof that the electricity clock is UTC.
+supplied_summary_matches_minute_weighted_data,True,48/48 statistics match rounded to three decimals; repeated minute rows are not independent weather observations.
+timezone_diagnostics_reproduced_from_original_readings,True,"All eight rows reproduced using hourly means of original electricity readings, excluding estimated minutes. Correlation is not a timezone identification test."
+daily_utc_has_24_hours,True,daily rows=1442; all have 24 hourly weather records
+candidate_weather_uses_only_earlier_event_dates,True,Latest candidate event date is origin minus seven days; no future target-period weather is used. Publication/vintage availability remains unverified.
+tariff_files_arithmetically_consistent,True,"Internal arithmetic consistency only. Eligibility, discounts, minimums, levies and official current rules are not legally verified by this audit."

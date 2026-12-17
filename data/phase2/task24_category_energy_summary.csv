@@ -1,0 +1,5 @@
+category,category_label,eligible_days,minutes,estimated_minutes,category_energy_kwh,household_energy_kwh,share_of_household_energy_pct,mean_daily_category_kwh,median_daily_category_kwh,std_daily_category_kwh,mean_category_demand_kw,cohort
+kitchen,Kitchen group,1417,2040480,311,2288.0564999999997,37124.50731666667,6.163196942879832,1.6147187720536342,1.1179999999999999,1.5927599065241993,0.0672799488355681,eligible_95pct_days_including_flagged_estimates
+laundry,Laundry-room group,1417,2040480,311,2647.7,37124.50731666667,7.131946499425575,1.8685250529287225,0.6890000000000001,2.096292530008752,0.07785521053869678,eligible_95pct_days_including_flagged_estimates
+water_heater_air_conditioner,Water-heater / AC group,1417,2040480,311,13185.7135,37124.50731666667,35.51754475157818,9.305372971065632,9.31,3.6820265802593597,0.38772387379440126,eligible_95pct_days_including_flagged_estimates
+unmetered_residual,Unmetered residual (signed),1417,2040480,311,19003.03731666667,37124.50731666667,51.18731180611641,13.410753222771113,12.650666666666668,6.114394780428912,0.5587813842821298,eligible_95pct_days_including_flagged_estimates

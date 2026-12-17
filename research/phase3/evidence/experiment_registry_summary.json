@@ -1,0 +1,32 @@
+{
+  "source_rows": {
+    "legacy_log": 53,
+    "depth_seed_runs": 18,
+    "new_dev_only_fixed_backtest": 24
+  },
+  "combined_record_count": 95,
+  "status_counts": {
+    "completed": 74,
+    "superseded": 10,
+    "failed": 8,
+    "exploratory": 2,
+    "not run": 1
+  },
+  "evidence_tier_counts": {
+    "record_only_no_checkpoint": 20,
+    "new_run_with_prediction_export_and_saved_checkpoint": 20,
+    "checkpoint_reloaded_predictions_independently_verified": 18,
+    "log_only_original_training_artifacts_missing": 15,
+    "archived_tuning_table_no_individual_checkpoint": 13,
+    "original_frozen_predictions_and_configs": 4,
+    "baseline_recomputed": 4,
+    "planned_not_executed": 1
+  },
+  "notes": [
+    "Historical GRU-06 and GRU-D1-S1703 use the same settings, but represent distinct recorded executions and must not be presented as independent architectures.",
+    "LSTM-06 and LSTM-D1-S1703 are same-configuration separate executions with discrepant MAE.",
+    "Eight failed LightGBM attempts are separate attempts rather than eight new distinct hyperparameter combinations.",
+    "Not all historic completed trials retained original checkpoints/configurations. Missing fields remain blank.",
+    "No new run from this analysis has opened original Phase 3 test data for model fitting."
+  ]
+}

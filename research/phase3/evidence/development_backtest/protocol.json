@@ -1,0 +1,44 @@
+{
+  "folds": [
+    [
+      "F1",
+      "2007-10-31",
+      "2007-11-01",
+      "2008-02-29"
+    ],
+    [
+      "F2",
+      "2008-03-31",
+      "2008-04-01",
+      "2008-07-31"
+    ],
+    [
+      "F3",
+      "2008-08-31",
+      "2008-09-01",
+      "2008-12-31"
+    ],
+    [
+      "F4",
+      "2008-12-31",
+      "2009-01-01",
+      "2009-04-30"
+    ]
+  ],
+  "source_partition": "original_training_only",
+  "original_test_or_original_validation_read": false,
+  "fit_scaler": "each fold training only",
+  "target_policy": "train + score only original target elements",
+  "horizon": "full 30-day windows never cross fold target split",
+  "models": [
+    "Seasonal Naive",
+    "XGBoost fixed 37 estimators",
+    "LightGBM NEW fixed 120 estimator example",
+    "original 1-layer GRU / LSTM configs",
+    "new 2-layer LSTM configuration"
+  ],
+  "warning": "Supplementary development backtest, not an untouched final evaluation. Earlier research choices may affect interpretation; do not overwrite original frozen selected LSTM. Neither LightGBM fixed config nor recurrent retraining are the archived original fitted models.",
+  "random_seed": 1703,
+  "python": "3.13.5",
+  "torch": "2.10.0+cpu"
+}

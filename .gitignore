@@ -1,0 +1,24 @@
+# Private credentials and local configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+**/secrets.toml
+*.pem
+*.key
+# Python and IDE generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.idea/
+# Regenerated results / restored raw CSV (gz original kept)
+artifacts/
+/source_data/phase1/clean_dataset_v1.csv
+# User inputs / exports
+uploads/
+exports/

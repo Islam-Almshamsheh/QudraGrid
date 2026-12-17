@@ -1,0 +1,15 @@
+{
+  "rows": 2075259,
+  "columns": 11,
+  "missing_cells": 0,
+  "negative_measurement_cells": 0,
+  "duplicate_rows": 0,
+  "duplicate_timestamps": 0,
+  "timestamps_sorted": true,
+  "one_minute_intervals": 2075258,
+  "non_one_minute_intervals": 0,
+  "estimated_rows": 25979,
+  "estimated_share_pct": 1.2518437457686005,
+  "date_start": "2006-12-16 17:24:00",
+  "date_end": "2010-11-26 21:02:00"
+}

@@ -1,0 +1,16 @@
+metric,value,unit,denominator_or_scope
+minute_p95_threshold_kw,3.264,kW,all original minute readings
+primary_original_minutes,2040169.0,minutes,original minutes on 95% eligible full days
+primary_peak_minutes,101713.0,minutes,strictly greater than original-minute P95
+primary_peak_minute_share_pct,4.985518356567519,percent,primary original minutes
+primary_peak_energy_kwh,7174.639866666666,kWh,primary original peak intervals
+primary_peak_energy_share_pct,19.330176370134584,percent,primary original energy
+peak_events,15766.0,events,contiguous primary peak minutes
+censored_peak_events,20.0,events,boundary interrupted by ineligibility or dataset edge
+median_observed_event_duration_minutes,3.0,minutes,all observed primary peak events
+longest_observed_event_minutes,244.0,minutes,all observed primary peak events
+highest_original_minute_kw,11.122,kW,all original minute readings
+rolling15_p95_threshold_kw,3.0781333333333336,kW,strict original eligible trailing windows
+rolling15_maximum_kw,8.687600000000002,kW,strict original eligible trailing windows
+daily_anomaly_candidates,29.0,days,retrospective contextual screen; not confirmed faults
+hourly_anomaly_candidates,2154.0,hours,retrospective contextual screen; not confirmed faults

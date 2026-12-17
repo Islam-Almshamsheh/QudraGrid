@@ -1,0 +1,84 @@
+{
+  "project": "QudraGrid \u2014 Group 17",
+  "phase": "3",
+  "seed": 42,
+  "target": "daily household active energy, kWh/day",
+  "horizon": 30,
+  "lookback": 28,
+  "lookback_status": "Preselected four-week starting configuration; not claimed optimal; retained to limit validation overfitting and unify model comparisons.",
+  "origin": "End of day t after its observations are available",
+  "partitions": {
+    "train": [
+      "2006-12-16",
+      "2009-09-19"
+    ],
+    "validation": [
+      "2009-09-20",
+      "2010-04-23"
+    ],
+    "test": [
+      "2010-04-24",
+      "2010-11-26"
+    ]
+  },
+  "input_source": "Causally reconstructed original-minute history, see causal_input_audit.json",
+  "labels": "Unchanged Phase 2 y_kwh; 95% original completeness",
+  "common_cohort": "All 28 input days and all30 target days eligible; fullcalendar retained; same735/92/87 origins for every method",
+  "tabular_strategy": "Stacked direct regression; fixed origin features + horizon + known target calendar",
+  "recurrent_strategy": "28-day history encoder and known future-calendar input; explicit30daily outputs",
+  "baseline": "Repeat final7causally available daily values through all30horizons",
+  "selection": "Original-only validation MAE; report both primary 95% and original-only MAE/RMSE. Freeze before final test.",
+  "comparison": "Common rolling origins; future observations within a forecast never become inputs; later origins may use newly observed history",
+  "negative_prediction_policy": "Clip learned daily predictions at zero, fixed before validation; record clipping counts",
+  "weather_primary": "Excluded pending source/as-of provenance; separate documented experiment only if usable",
+  "future_quality": "Retrospective scoring masks only; not model features",
+  "demonstration_origin": "2010-11-25",
+  "demonstration_status": "Historical30dayforecast beyond final full input day; not currentJordanianforecast; no claim of observed futurelabels",
+  "sample_counts": [
+    {
+      "partition": "train",
+      "start_date": "2006-12-16",
+      "end_date": "2009-09-19",
+      "origins": 735,
+      "predictions": 22050,
+      "first_origin": "2007-01-13",
+      "last_origin": "2009-07-13",
+      "fully_original_target_predictions": 21045,
+      "estimated_target_predictions": 1005,
+      "distinct_target_days": 851
+    },
+    {
+      "partition": "validation",
+      "start_date": "2009-09-20",
+      "end_date": "2010-04-23",
+      "origins": 92,
+      "predictions": 2760,
+      "first_origin": "2009-09-19",
+      "last_origin": "2010-02-17",
+      "fully_original_target_predictions": 2654,
+      "estimated_target_predictions": 106,
+      "distinct_target_days": 150
+    },
+    {
+      "partition": "test",
+      "start_date": "2010-04-24",
+      "end_date": "2010-11-26",
+      "origins": 87,
+      "predictions": 2610,
+      "first_origin": "2010-04-23",
+      "last_origin": "2010-10-26",
+      "fully_original_target_predictions": 2500,
+      "estimated_target_predictions": 110,
+      "distinct_target_days": 145
+    }
+  ],
+  "protocol_revision": "1.1 \u2014 target-label provenance refinement before final held-out testing",
+  "training_target_mask": "Train losses and target scalers use only 100%-original target-day elements; keep every shared origin and all 30 outputs. Original Phase 2 estimated-label provenance is unverified.",
+  "label_mask_refinement_reason": "Independent protocol audit found that causal inputs alone do not resolve potentially noncausal original filling in training labels. Mask estimated target elements, keeping whole windows and preserving primary evaluation.",
+  "model_seeds": {
+    "XGBoost": 42,
+    "TabArena_CatBoost": 1701,
+    "GRU": 1703,
+    "LSTM": 1703
+  }
+}

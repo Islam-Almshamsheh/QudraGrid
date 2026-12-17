@@ -1,0 +1,72 @@
+{"trial": "x1", "max_depth": 2, "learning_rate": 0.035, "min_child_weight": 20, "reg_lambda": 20, "objective": "reg:squarederror", "best_iteration": 36, "training_seconds": 0.08096191800177621, "validation_primary_mae_kwh": 4.801631278227286, "validation_primary_rmse_kwh": 6.2615791479094085, "validation_original_mae_kwh": 4.764303926161168, "validation_original_rmse_kwh": 6.255509897797607, "negative_raw_predictions": 0}
+{"trial": "x2", "max_depth": 3, "learning_rate": 0.04, "min_child_weight": 30, "reg_lambda": 20, "objective": "reg:squarederror", "best_iteration": 22, "training_seconds": 0.07342698799948266, "validation_primary_mae_kwh": 4.9377276484086785, "validation_primary_rmse_kwh": 6.4414132176622205, "validation_original_mae_kwh": 4.9098542427064915, "validation_original_rmse_kwh": 6.453262694855292, "negative_raw_predictions": 0}
+{"trial": "x3", "max_depth": 4, "learning_rate": 0.04, "min_child_weight": 40, "reg_lambda": 30, "objective": "reg:squarederror", "best_iteration": 22, "training_seconds": 0.09281607800039637, "validation_primary_mae_kwh": 4.953061391106942, "validation_primary_rmse_kwh": 6.406109371170769, "validation_original_mae_kwh": 4.940780912994638, "validation_original_rmse_kwh": 6.421886166914442, "negative_raw_predictions": 0}
+{"trial": "x4", "max_depth": 2, "learning_rate": 0.07, "min_child_weight": 15, "reg_lambda": 5, "objective": "reg:squarederror", "best_iteration": 19, "training_seconds": 0.07586758700017526, "validation_primary_mae_kwh": 4.801264650431832, "validation_primary_rmse_kwh": 6.24898325919245, "validation_original_mae_kwh": 4.7686135148486075, "validation_original_rmse_kwh": 6.244308338158233, "negative_raw_predictions": 0}
+{"trial": "x5", "max_depth": 3, "learning_rate": 0.04, "min_child_weight": 30, "reg_lambda": 20, "objective": "reg:absoluteerror", "best_iteration": 58, "training_seconds": 0.1783334539995849, "validation_primary_mae_kwh": 4.913391569653203, "validation_primary_rmse_kwh": 6.367824447145547, "validation_original_mae_kwh": 4.897506404856204, "validation_original_rmse_kwh": 6.3792975846148465, "negative_raw_predictions": 0}
+{"trial": "x6", "max_depth": 3, "learning_rate": 0.035, "min_child_weight": 30, "reg_lambda": 20, "objective": "reg:pseudohubererror", "huber_slope": 5.0, "best_iteration": 56, "training_seconds": 0.1291293209997093, "validation_primary_mae_kwh": 5.342190136819185, "validation_primary_rmse_kwh": 6.7514983184778705, "validation_original_mae_kwh": 5.329690863665132, "validation_original_rmse_kwh": 6.739910493758696, "negative_raw_predictions": 0}
+{
+  "model": "XGBoost",
+  "selection_metric": "original-only validation MAE",
+  "selected_configuration": {
+    "trial": "x1",
+    "max_depth": 2,
+    "learning_rate": 0.035,
+    "min_child_weight": 20,
+    "reg_lambda": 20,
+    "objective": "reg:squarederror",
+    "best_iteration": 36,
+    "training_seconds": 0.08096191800177621,
+    "validation_primary_mae_kwh": 4.801631278227286,
+    "validation_primary_rmse_kwh": 6.2615791479094085,
+    "validation_original_mae_kwh": 4.764303926161168,
+    "validation_original_rmse_kwh": 6.255509897797607,
+    "negative_raw_predictions": 0
+  },
+  "feature_columns": [
+    "origin_lag_1",
+    "origin_lag_2",
+    "origin_lag_3",
+    "origin_lag_7",
+    "origin_lag_14",
+    "origin_lag_28",
+    "rolling_mean_7",
+    "rolling_mean_14",
+    "rolling_mean_28",
+    "rolling_std_7",
+    "rolling_std_28",
+    "rolling_min_28",
+    "rolling_max_28",
+    "week_mean_difference",
+    "history_original_fraction",
+    "horizon",
+    "target_weekday_sin",
+    "target_weekday_cos",
+    "target_month_sin",
+    "target_month_cos",
+    "target_is_weekend",
+    "target_day_of_year_sin",
+    "target_day_of_year_cos"
+  ],
+  "seed": 42,
+  "train_rows_original": 21045,
+  "excluded_estimated_training_rows": 1005,
+  "validation_rows_original": 2654,
+  "validation_rows_primary": 2760,
+  "target_scaler": "none; kWh regression",
+  "postprocessing": "clip predictions at zero, fixed before tuning",
+  "xgboost_version": "3.4.1",
+  "python_version": "3.12.16",
+  "reload_max_abs_difference_kwh": 0.0,
+  "fit_seconds": 0.835682667000583,
+  "test_opened_during_fit": false,
+  "baseline_validation_primary": {
+    "mae_kwh": 6.061172801932367,
+    "rmse_kwh": 7.978644239899801,
+    "n_predictions": 2760
+  },
+  "baseline_validation_original": {
+    "mae_kwh": 6.068735079125847,
+    "rmse_kwh": 7.997697003748431,
+    "n_predictions": 2654
+  }
+}

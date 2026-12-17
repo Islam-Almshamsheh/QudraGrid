@@ -1,0 +1,7 @@
+{
+  "period_days": 7,
+  "horizon_days": 30,
+  "history": "causal_input_kwh",
+  "formula": "yhat[t+h] = y_input[t-6+((h-1) mod7)]",
+  "trained_parameters": false
+}

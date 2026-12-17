@@ -1,0 +1,31 @@
+{
+  "status": "Exploratory retrospective sensitivity only; not certified historical as-of availability",
+  "role": "Connected Phase4.2 analysis; excluded from primary Phase3 model selection",
+  "design": "One fixed XGBoost configuration, same original-only training rows and common forecast origins; seven delayed weather features added",
+  "history_lag_days": 7,
+  "weather_columns": [
+    "weather_temperature_mean_lag7_from_origin",
+    "weather_temperature_min_lag7_from_origin",
+    "weather_temperature_max_lag7_from_origin",
+    "weather_apparent_temperature_mean_lag7_from_origin",
+    "weather_relative_humidity_mean_lag7_from_origin",
+    "weather_precipitation_sum_reported_units_lag7_from_origin",
+    "weather_temperature_mean_past7_ending_lag7"
+  ],
+  "config": {
+    "max_depth": 2,
+    "learning_rate": 0.035,
+    "min_child_weight": 20,
+    "reg_lambda": 20,
+    "objective": "reg:squarederror",
+    "n_estimators": 37,
+    "tree_method": "hist",
+    "n_jobs": 2,
+    "random_state": 42,
+    "subsample": 0.85,
+    "colsample_bytree": 0.9
+  },
+  "limitations": "Provider,units,source timezone,publication/revision vintages unverified. Seven-day event lag does not certify release-time availability.",
+  "paired_baseline": "Selected consumption/calendar XGBoost with identical parameters and tree count",
+  "test_used_for_selection": false
+}

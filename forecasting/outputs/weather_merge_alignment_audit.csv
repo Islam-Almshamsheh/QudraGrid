@@ -1,0 +1,4 @@
+assumed_electricity_offset_from_UTC_hours,missing_matched_minutes,temperature_2m_mismatched_minutes,relative_humidity_2m_mismatched_minutes,dew_point_2m_mismatched_minutes,apparent_temperature_mismatched_minutes,precipitation_mismatched_minutes,surface_pressure_mismatched_minutes,cloud_cover_mismatched_minutes,wind_speed_10m_mismatched_minutes
+0,0,0,0,0,0,0,0,0,0
+1,0,1954059,1738320,1838199,1958919,317256,1865559,1452063,1980699
+2,0,2016819,1894116,1950039,2015859,370056,1962339,1536243,2023299

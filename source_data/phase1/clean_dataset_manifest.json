@@ -1,0 +1,9 @@
+{
+  "original_relpath": "source_data/phase1/clean_dataset_v1.csv",
+  "compressed_relpath": "source_data/phase1/clean_dataset_v1.csv.gz",
+  "uncompressed_size_bytes": 121665825,
+  "compressed_size_bytes": 20036933,
+  "original_sha256": "514bcd379bf31217ea670bfd72131dbe55968f1c68ab9dd040f59c6ca8acc901",
+  "compression": "gzip (lossless; restore via scripts/restore_clean_data.py)",
+  "data_source": "Historical UCI household power dataset cleaned by the QudraGrid team; not Jordanian household data"
+}

@@ -1,0 +1,9 @@
+# Consolidated Experiment Register — Field Guide
+
+The file `evidence/unified_experiment_register.csv` contains **95 records** assembled from three sources: 53 historic log records, 18 separate depth-study executions and 24 new fixed-configuration chronological fold evaluations. It preserves failed/superseded records. It is not correct to call this "95 independent hyperparameter configurations".
+
+The `experiment_id` is a unique registry identity. `source_stage` separates historic work from depth-grid work from new development folds. `trial_id` is the source trial key, which may repeat for failed/successful attempts; do not deduplicate on trial ID alone. `evidence_tier` states whether values are from archived frozen predictions, validated and reloaded checkpoints, new saved fold models, historic log-only entries, or unexecuted plans. Checkpoint and prediction paths are relative to extracted source folders or output/evidence locations as indicated in the root README.
+
+Validation score columns are explicitly labeled original-only or primary. Do not compare results across populations without adjusting the cohort. Missing fields are intentionally blank when older logs do not contain sufficient evidence. LSTM-06 and LSTM-D1-S1703 correspond to the same architecture settings but separate recorded executions, and their scores differ; GRU-06 and GRU-D1-S1703 are likewise separate executions with matching performance. The original held-out Test is **not** a column for newly trained candidates; its frozen scores are kept in the original archive and report instead.
+
+Suggested filters: `status=completed` and `evidence_tier` containing `checkpoint_reloaded` for strongest provenance; `status=failed` for unsuccessful attempts; `source_stage=new_training_period_blocked_backtest` for the new four-fold study. Always open `source_evidence` and `training_config_json` or `checkpoint` when interpreting a specific record.

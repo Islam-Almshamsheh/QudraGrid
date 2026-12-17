@@ -1,0 +1,23 @@
+name: QudraGrid CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install application requirements
+        run: python -m pip install -r requirements.txt
+      - name: Run dashboard and tariff tests
+        run: |
+          python -m unittest discover -s tests -v
+          python tests/smoke_test_dashboard.py
+      - name: Verify repository contents
+        run: python scripts/verify_repository.py
+      - name: Verify lossless cleaned dataset archive
+        run: python scripts/restore_clean_data.py --verify-only

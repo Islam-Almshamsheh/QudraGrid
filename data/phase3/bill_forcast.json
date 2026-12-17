@@ -1,0 +1,66 @@
+{
+  "source_model": "LSTM",
+  "forecast_origin": "2010-11-25",
+  "from_date": "2010-11-26",
+  "to_date": "2010-12-25",
+  "days": 30,
+  "total_kwh": 1019.8728377535062,
+  "currency": "JOD",
+  "tariff_source": "Jordan Energy and Minerals Regulatory Commission (EMRC), Electric Tariff Guide 2025",
+  "tariff_effective_date": "2025-01-01",
+  "billing_scope": "30-day forecast window; energy charges only. This is not a complete utility invoice.",
+  "bill_supported": {
+    "monthly_kwh": 1019.87283775,
+    "profile": "supported",
+    "energy_charge_jod": 128.974568,
+    "fixed_support_credit_jod": 0.0,
+    "estimated_energy_cost_jod": 128.974568,
+    "breakdown": [
+      {
+        "bracket": "1–300 kWh",
+        "kwh": 300.0,
+        "rate_jod_per_kwh": 0.05,
+        "charge_jod": 15.0
+      },
+      {
+        "bracket": "301–600 kWh",
+        "kwh": 300.0,
+        "rate_jod_per_kwh": 0.1,
+        "charge_jod": 30.0
+      },
+      {
+        "bracket": "Above 600 kWh",
+        "kwh": 419.87283775,
+        "rate_jod_per_kwh": 0.2,
+        "charge_jod": 83.97456755
+      }
+    ],
+    "credit_note": "No fixed monthly support credit applies at this consumption level.",
+    "tariff_effective_date": "2025-01-01",
+    "scope_note": "Energy charges only; excludes taxes, fuel-price adjustments, meter fees, arrears and other bill items."
+  },
+  "bill_non_supported": {
+    "monthly_kwh": 1019.87283775,
+    "profile": "non_supported",
+    "energy_charge_jod": 122.980926,
+    "fixed_support_credit_jod": 0.0,
+    "estimated_energy_cost_jod": 122.980926,
+    "breakdown": [
+      {
+        "bracket": "1–1,000 kWh",
+        "kwh": 1000.0,
+        "rate_jod_per_kwh": 0.12,
+        "charge_jod": 120.0
+      },
+      {
+        "bracket": "Above 1,000 kWh",
+        "kwh": 19.87283775,
+        "rate_jod_per_kwh": 0.15,
+        "charge_jod": 2.98092566
+      }
+    ],
+    "credit_note": "No fixed monthly support credit applies at this consumption level.",
+    "tariff_effective_date": "2025-01-01",
+    "scope_note": "Energy charges only; excludes taxes, fuel-price adjustments, meter fees, arrears and other bill items."
+  }
+}

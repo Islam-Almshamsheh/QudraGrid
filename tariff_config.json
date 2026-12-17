@@ -1,0 +1,23 @@
+{
+  "source": "Jordan Energy and Minerals Regulatory Commission (EMRC), Electric Tariff Guide 2025",
+  "effective_date": "2025-01-01",
+  "currency": "JOD",
+  "supported": {
+    "brackets": [
+      {"from_kwh": 1, "to_kwh": 300, "fils_per_kwh": 50},
+      {"from_kwh": 301, "to_kwh": 600, "fils_per_kwh": 100},
+      {"from_kwh": 601, "to_kwh": null, "fils_per_kwh": 200}
+    ],
+    "fixed_support_credit": [
+      {"from_kwh": 51, "to_kwh": 200, "jod": 2.5},
+      {"from_kwh": 201, "to_kwh": 600, "jod": 2.0}
+    ]
+  },
+  "non_supported": {
+    "brackets": [
+      {"from_kwh": 1, "to_kwh": 1000, "fils_per_kwh": 120},
+      {"from_kwh": 1001, "to_kwh": null, "fils_per_kwh": 150}
+    ]
+  },
+  "disclaimer": "Energy-charge estimate only; excludes fuel-price adjustments, taxes, meter fees, arrears and other bill items. Supported pricing requires eligibility and registration."
+}

@@ -1,0 +1,11 @@
+{
+  "target_scaler_unchanged_when_estimated_labels_perturbed": true,
+  "selection_metrics_unchanged_when_estimated_validation_labels_perturbed": true,
+  "training_origins": 735,
+  "training_original_labels": 21045,
+  "training_estimated_labels_excluded": 1005,
+  "validation_origins": 92,
+  "validation_original_labels": 2654,
+  "validation_estimated_labels_excluded_from_selection": 106,
+  "test_accessed": false
+}

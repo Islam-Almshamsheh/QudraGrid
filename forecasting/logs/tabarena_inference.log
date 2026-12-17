@@ -1,0 +1,1 @@
+{"model": "TabArena_CatBoost", "n_predictions": 30, "forecast_origin": "2010-11-25", "sum_30day_kwh": 1072.5935764312744, "note": "Unscored historical demonstration, not a current Jordanian household forecast; frozen training-only fitted model."}

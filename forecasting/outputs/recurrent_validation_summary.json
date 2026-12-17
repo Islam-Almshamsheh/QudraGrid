@@ -1,0 +1,128 @@
+{
+  "GRU": {
+    "architecture": {
+      "model_type": "GRU",
+      "history_features": 9,
+      "future_features": 7,
+      "hidden_size": 32,
+      "head_size": 32,
+      "dropout": 0.1
+    },
+    "training_configuration": {
+      "trial": 3,
+      "hidden_size": 32,
+      "head_size": 32,
+      "dropout": 0.1,
+      "lr": 0.003,
+      "loss": "mse",
+      "weight_decay": 0.0001
+    },
+    "validation_metrics": {
+      "mae_kwh": 4.654625148111966,
+      "rmse_kwh": 6.2113853705797855,
+      "original_only_mae_kwh": 4.632987041992317,
+      "original_only_rmse_kwh": 6.187677094522163,
+      "primary_prediction_count": 2760,
+      "original_only_prediction_count": 2654
+    },
+    "best_epoch": 18,
+    "epochs_run": 33,
+    "parameters": 5473,
+    "seed": 1703,
+    "selected_using": "original-only target validation MAE; estimated labels excluded from selection",
+    "training_target_mask": "target_original_only=True; retain every shared origin and all 30 outputs",
+    "training_original_label_count": 21045,
+    "training_excluded_estimated_label_count": 1005,
+    "max_epochs_per_trial": 120,
+    "early_stopping_patience": 15,
+    "batch_size": 64,
+    "gradient_clip_norm": 1.0,
+    "postprocessing": "Inverse target scaling then max(0, prediction), fixed before test.",
+    "train_batch_shuffle": "Only already-selected training examples; no random time split.",
+    "torch_version": "2.15.0+cpu",
+    "python_version": "3.12.16",
+    "device": "cpu",
+    "threads": 2,
+    "deterministic_algorithms": true,
+    "completed_utc": "2026-12-05T19:31:37.780656+00:00",
+    "runtime_seconds": 9.202211100000568,
+    "source_sha256": {
+      "train": "e2beb45f68bc0ddcc92925273e866133319b8b41ec6edfd7b27ecb02dcf55049",
+      "validation": "158ddc7aea747ee46b9ad52031029090878abd2e20e14815663e8402c1d1b557"
+    },
+    "test_access_during_fit": false,
+    "reload_check": {
+      "passed": true,
+      "max_abs_difference_kwh": 0.0,
+      "atol_kwh": 1e-06,
+      "rtol": 0.0,
+      "prediction_shape": [
+        92,
+        30
+      ]
+    }
+  },
+  "LSTM": {
+    "architecture": {
+      "model_type": "LSTM",
+      "history_features": 9,
+      "future_features": 7,
+      "hidden_size": 32,
+      "head_size": 32,
+      "dropout": 0.15
+    },
+    "training_configuration": {
+      "trial": 2,
+      "hidden_size": 32,
+      "head_size": 32,
+      "dropout": 0.15,
+      "lr": 0.001,
+      "loss": "huber",
+      "weight_decay": 0.0001
+    },
+    "validation_metrics": {
+      "mae_kwh": 4.541907179204694,
+      "rmse_kwh": 6.046962198194439,
+      "original_only_mae_kwh": 4.523475500086926,
+      "original_only_rmse_kwh": 6.031130121220769,
+      "primary_prediction_count": 2760,
+      "original_only_prediction_count": 2654
+    },
+    "best_epoch": 36,
+    "epochs_run": 51,
+    "parameters": 6849,
+    "seed": 1703,
+    "selected_using": "original-only target validation MAE; estimated labels excluded from selection",
+    "training_target_mask": "target_original_only=True; retain every shared origin and all 30 outputs",
+    "training_original_label_count": 21045,
+    "training_excluded_estimated_label_count": 1005,
+    "max_epochs_per_trial": 120,
+    "early_stopping_patience": 15,
+    "batch_size": 64,
+    "gradient_clip_norm": 1.0,
+    "postprocessing": "Inverse target scaling then max(0, prediction), fixed before test.",
+    "train_batch_shuffle": "Only already-selected training examples; no random time split.",
+    "torch_version": "2.15.0+cpu",
+    "python_version": "3.12.16",
+    "device": "cpu",
+    "threads": 2,
+    "deterministic_algorithms": true,
+    "completed_utc": "2026-12-05T19:31:42.133313+00:00",
+    "runtime_seconds": 4.326219341000979,
+    "source_sha256": {
+      "train": "e2beb45f68bc0ddcc92925273e866133319b8b41ec6edfd7b27ecb02dcf55049",
+      "validation": "158ddc7aea747ee46b9ad52031029090878abd2e20e14815663e8402c1d1b557"
+    },
+    "test_access_during_fit": false,
+    "reload_check": {
+      "passed": true,
+      "max_abs_difference_kwh": 0.0,
+      "atol_kwh": 1e-06,
+      "rtol": 0.0,
+      "prediction_shape": [
+        92,
+        30
+      ]
+    }
+  }
+}

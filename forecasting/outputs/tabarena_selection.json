@@ -1,0 +1,112 @@
+{
+  "model": "TabArena_CatBoost",
+  "learner": "autogluon.tabular.models.catboost.catboost_model.CatBoostModel",
+  "framework": "TabArena",
+  "execution_path": [
+    "UserTask.create_task",
+    "ExperimentRunner.run",
+    "AGModelWrapper.fit_custom",
+    "CatBoostModel.fit"
+  ],
+  "framework_outer_holdout_means": "QudraGrid validation, not the final held-out test",
+  "split_type": "explicit chronological index lists",
+  "inner_validation": "none",
+  "bagging_folds": 0,
+  "ensembling": false,
+  "random_cross_validation": false,
+  "early_stopping": false,
+  "fixed_iteration_grid_selected_by": "original-only target validation MAE; corresponding RMSE tie-breaker",
+  "label_provenance_policy": "Fit and select on fully original target elements only; full 95%-eligible common-origin predictions remain available for primary descriptive scoring.",
+  "training_estimated_target_elements_excluded": 1005,
+  "validation_estimated_target_elements_excluded_from_selection": 106,
+  "full_training_prediction_rows": 22050,
+  "full_validation_prediction_rows": 2760,
+  "preprocessing": "TabArena/AutoGluon default numerical feature generator fit on training rows only",
+  "prediction_floor_kwh": 0.0,
+  "seed": 1701,
+  "cpu_threads": 2,
+  "feature_columns": [
+    "origin_lag_1",
+    "origin_lag_2",
+    "origin_lag_3",
+    "origin_lag_7",
+    "origin_lag_14",
+    "origin_lag_28",
+    "rolling_mean_7",
+    "rolling_mean_14",
+    "rolling_mean_28",
+    "rolling_std_7",
+    "rolling_std_28",
+    "rolling_min_28",
+    "rolling_max_28",
+    "week_mean_difference",
+    "history_original_fraction",
+    "horizon",
+    "target_weekday_sin",
+    "target_weekday_cos",
+    "target_month_sin",
+    "target_month_cos",
+    "target_is_weekend",
+    "target_day_of_year_sin",
+    "target_day_of_year_cos"
+  ],
+  "candidate_grid": [
+    {
+      "config_id": "c1",
+      "depth": 4,
+      "iterations": 250,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 5.0
+    },
+    {
+      "config_id": "c2",
+      "depth": 4,
+      "iterations": 500,
+      "learning_rate": 0.03,
+      "l2_leaf_reg": 10.0
+    },
+    {
+      "config_id": "c3",
+      "depth": 6,
+      "iterations": 350,
+      "learning_rate": 0.04,
+      "l2_leaf_reg": 5.0
+    },
+    {
+      "config_id": "c4",
+      "depth": 6,
+      "iterations": 600,
+      "learning_rate": 0.03,
+      "l2_leaf_reg": 10.0
+    }
+  ],
+  "train_rows": 21045,
+  "validation_rows": 2654,
+  "train_origins": 735,
+  "validation_origins": 92,
+  "train_latest_target": "2009-08-12",
+  "validation_earliest_target": "2009-09-20",
+  "final_test_opened_during_fit": false,
+  "run_started_utc": "2026-12-05T19:31:50.870210+00:00",
+  "input_sha256": {
+    "data/tabular_train.csv": "862216fba7cf25eef44d69440d811a74781b4159b4aadeea17307f79fe3dbfda",
+    "data/tabular_validation.csv": "8a73245f31070966cb3fa8bfcc0fef759422a9f004c5ccb6424c513b11c55988",
+    "data/metadata_train.csv": "ccc13d5f1df0108d5a80c6dcd880937ac7e0f753accdb8527d1321d19beb6d07",
+    "data/metadata_validation.csv": "facf2b8f90c8415e0aeb574b861ae9be36b52b17ce266bdca09c28dc31a771fb",
+    "config/feature_dictionary.json": "c7865c7c73dea1cf8ffafa13ffe7d20c8b74c4df12a1a7aa12fab1c9cb042e79"
+  },
+  "status": "trained_and_validation_selected_test_not_opened",
+  "selected_config_id": "c1",
+  "validation_mae_kwh": 5.691149465067906,
+  "validation_rmse_kwh": 7.19151014985082,
+  "validation_selection_target_policy": "original_only",
+  "validation_primary_95pct_mae_kwh": 5.677562026915804,
+  "validation_primary_95pct_rmse_kwh": 7.192471060224716,
+  "reload_max_abs_difference_kwh": 0.0,
+  "frozen_at_utc": "2026-12-05T19:31:57.008113+00:00",
+  "artifact_sha256": {
+    "selected_tabarena_wrapper.joblib": "8cada1e6a645046052501ccfe476bc39825c560e1002439202d60f6fe0c1acfb",
+    "selected_catboost.cbm": "86b5a09e08fcac5016e8b6404420b0388b25d984102f8961978591111adb7610",
+    "selected_hyperparameters.json": "220bded407a69f043c5808b95029b839aa71f8182af1e13521858c45abb7b890"
+  }
+}

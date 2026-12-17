@@ -1,0 +1,23 @@
+Executed cell 1: from pathlib import Path
+Executed cell 3: daily = table('data/forecast_daily_modeling_calendar.csv')
+Executed cell 4: counts = table('outputs/shared_sample_counts.csv')
+Executed cell 5: figure(6)
+Executed cell 7: dictionary = read_json('config/feature_dictionary.json')
+Executed cell 9: with np.load(ROOT / 'data/shared_validation.npz') as z:
+Executed cell 11: display(table('outputs/xgboost_tuning_results.csv'))
+Executed cell 13: tab_selection = read_json('outputs/tabarena_selection.json')
+Executed cell 15: display(table('outputs/recurrent_tuning_results.csv'))
+Executed cell 16: figure(7)
+Executed cell 18: display(table('outputs/validation_selection_ranking.csv'))
+Executed cell 19: for partition in ['validation','test']:
+Executed cell 20: figure(1)
+Executed cell 21: by_horizon = table('outputs/metrics_by_horizon.csv')
+Executed cell 23: display(table('outputs/selected_model_largest_errors.csv').head(8))
+Executed cell 24: figure(4)
+Executed cell 25: figure(5)
+Executed cell 26: figure(10)
+Executed cell 28: weather = read_json('outputs/weather_audit_summary.json')
+Executed cell 30: demo = table('outputs/forecast_demonstration.csv')
+Executed cell 32: acceptance = read_json('outputs/independent_model_acceptance.json')
+Executed cell 34: references = read_json('provenance/technical_references.json')
+{"notebook": "QudraGrid_Phase3_Forecasting.ipynb", "status": "success", "code_cells": 22, "duration_seconds": 0.79, "error_outputs": 0, "executor": "IPython in-process sequential execution; captured real stdout and display outputs"}

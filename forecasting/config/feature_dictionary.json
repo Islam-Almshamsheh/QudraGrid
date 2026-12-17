@@ -1,0 +1,61 @@
+{
+  "tabular_feature_columns": [
+    "origin_lag_1",
+    "origin_lag_2",
+    "origin_lag_3",
+    "origin_lag_7",
+    "origin_lag_14",
+    "origin_lag_28",
+    "rolling_mean_7",
+    "rolling_mean_14",
+    "rolling_mean_28",
+    "rolling_std_7",
+    "rolling_std_28",
+    "rolling_min_28",
+    "rolling_max_28",
+    "week_mean_difference",
+    "history_original_fraction",
+    "horizon",
+    "target_weekday_sin",
+    "target_weekday_cos",
+    "target_month_sin",
+    "target_month_cos",
+    "target_is_weekend",
+    "target_day_of_year_sin",
+    "target_day_of_year_cos"
+  ],
+  "history_feature_columns": [
+    "causal_input_kwh",
+    "weekday_sin",
+    "weekday_cos",
+    "month_sin",
+    "month_cos",
+    "is_weekend",
+    "day_of_year_sin",
+    "day_of_year_cos",
+    "original_coverage_fraction"
+  ],
+  "future_calendar_feature_columns": [
+    "weekday_sin",
+    "weekday_cos",
+    "month_sin",
+    "month_cos",
+    "is_weekend",
+    "day_of_year_sin",
+    "day_of_year_cos"
+  ],
+  "target": "y_kwh: unchanged Phase 2 daily total including flagged estimates on 95%-eligible days",
+  "historical_consumption": "Original minute active power, flagged estimates discarded and replaced by previous original reading; daily totals only on full 95%-eligible dates",
+  "lags": {
+    "1": "y_input[t-0]; lag relative to first future date t+1, fixed for all 30 horizons",
+    "2": "y_input[t-1]; lag relative to first future date t+1, fixed for all 30 horizons",
+    "3": "y_input[t-2]; lag relative to first future date t+1, fixed for all 30 horizons",
+    "7": "y_input[t-6]; lag relative to first future date t+1, fixed for all 30 horizons",
+    "14": "y_input[t-13]; lag relative to first future date t+1, fixed for all 30 horizons",
+    "28": "y_input[t-27]; lag relative to first future date t+1, fixed for all 30 horizons"
+  },
+  "rolling": "Uncentered historical windows ending at origin; standard deviations use ddof=0",
+  "weekday_calendar": "Monday=0, Saturday/Sunday weekend; original French household source dates",
+  "year_cycle": "sin/cos of (day_of_year-1)/365.25; deterministic calendar feature",
+  "quality": "Historical original coverage is input; realized future quality flags are evaluation metadata only"
+}

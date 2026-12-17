@@ -1,0 +1,12 @@
+column,mismatched_cells,max_absolute_numeric_difference
+Date,0,
+Time,0,
+Global_active_power,0,0.0
+Global_reactive_power,0,0.0
+Voltage,0,0.0
+Global_intensity,0,0.0
+Sub_metering_1,0,0.0
+Sub_metering_2,0,0.0
+Sub_metering_3,0,0.0
+is_estimated,0,0.0
+submeter_sum_exceeds_total,0,0.0

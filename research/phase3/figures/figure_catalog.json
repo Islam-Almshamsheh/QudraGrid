@@ -1,0 +1,14 @@
+{
+  "01_best_logged_validation": "Best logged original-only validation MAE per family; depth-run LSTM added. This is a tuned validation ranking, not an unbiased test ranking. Historic LightGBM/TabM original checkpoints unavailable.",
+  "02_frozen_validation_test_gap": "Descriptive frozen validation-vs-test comparison; each model was chosen before test inspection, and previously observed test results are NOT reused to select new models.",
+  "03_recurrent_depth_means": "Averages and \u00b11 sample SD across seeds 1703\u20131705 on a single chronological validation block; seed variability is not a generalization confidence interval.",
+  "04_seed_level_depth": "Each line holds model family and random seed constant, varying recurrent depth. One validation block is reused for all runs.",
+  "05_recurrent_validation_learning": "Validation learning curves from saved trial histories. Checkpoints are selected by original-only validation MAE; curves may fluctuate despite falling training loss.",
+  "06_recurrent_training_loss": "Masked training loss for two selected experiments, both using standardized targets. Not directly numerically comparable to MAE in kWh.",
+  "07_fixed_origin_predictions": "Actual vs saved GRU/LSTM depth-study forecasts for one original validation origin. X-marked target days are not included in original-only MAE.",
+  "08_error_by_horizon": "Original-only validation MAE over 30 forecast horizons, from the same target-mask population; overlapping forecast dates are repeatedly evaluated.",
+  "09_error_distribution": "Original-only validation errors. Positive means overprediction; negative means underprediction. Error samples are correlated across overlapping windows.",
+  "10_development_backtest_by_fold": "Newly executed 4-fold historical development diagnostics from original training data only. Recurrent epochs are selected on each block validation cohort; not an independent final test. LightGBM is a new fixed demonstrator, not historical LGBM-04 reproduction.",
+  "11_development_backtest_summary": "Four development-only chronological folds with unequal distributions. Differences are descriptive and not a statistically calibrated model comparison.",
+  "12_seasonal_validation_test_diagnostics": "Historical frozen errors by target month on primary 95%-eligible cohort. Test diagnostic is retrospective and must not be used for new model or hyperparameter selection. Missing target months reflect eligibility and available forecast windows."
+}

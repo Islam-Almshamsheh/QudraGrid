@@ -1,0 +1,59 @@
+{
+  "frozen_at_utc": "2026-12-05T19:33:18.636190+00:00",
+  "selected_model": "LSTM",
+  "selection_metric": "Original-only validation MAE; original-only RMSE tie-breaker",
+  "ranking": [
+    {
+      "model": "LSTM",
+      "validation_original_mae_kwh": 4.523475500086926,
+      "validation_original_rmse_kwh": 6.031130121220769,
+      "validation_primary_mae_kwh": 4.541907179204694,
+      "validation_primary_rmse_kwh": 6.046962198194438
+    },
+    {
+      "model": "GRU",
+      "validation_original_mae_kwh": 4.632987041992317,
+      "validation_original_rmse_kwh": 6.187677094522163,
+      "validation_primary_mae_kwh": 4.654625148111966,
+      "validation_primary_rmse_kwh": 6.2113853705797855
+    },
+    {
+      "model": "XGBoost",
+      "validation_original_mae_kwh": 4.764303936322532,
+      "validation_original_rmse_kwh": 6.255509920612719,
+      "validation_primary_mae_kwh": 4.801631282729469,
+      "validation_primary_rmse_kwh": 6.261579158643945
+    },
+    {
+      "model": "TabArena_CatBoost",
+      "validation_original_mae_kwh": 5.691149465067906,
+      "validation_original_rmse_kwh": 7.19151014985082,
+      "validation_primary_mae_kwh": 5.677562026915804,
+      "validation_primary_rmse_kwh": 7.192471060224716
+    },
+    {
+      "model": "Seasonal Naive",
+      "validation_original_mae_kwh": 6.068735079125847,
+      "validation_original_rmse_kwh": 7.997697003748431,
+      "validation_primary_mae_kwh": 6.061172801932367,
+      "validation_primary_rmse_kwh": 7.978644239899801
+    }
+  ],
+  "source": "Only validation predictions read; test outcomes not read for selection",
+  "weather_primary_selection": "Excluded: retrospective source/as-of provenance unresolved; frozen separate ablation only",
+  "weather_ablation": "One paired fixed-configuration XGBoost model; no tuning on test",
+  "test_use": "Once after this freeze, evaluate all five primary methods and the separately labeled exploratory weather model",
+  "model_artifact_sha256": {
+    "models/xgboost/model.json": "6246c05744ca5ec02897486101ace5c17ac3ab8bf1ba4419343c863dbe66b012",
+    "models/tabarena/selected_tabarena_wrapper.joblib": "8cada1e6a645046052501ccfe476bc39825c560e1002439202d60f6fe0c1acfb",
+    "models/tabarena/selected_catboost.cbm": "86b5a09e08fcac5016e8b6404420b0388b25d984102f8961978591111adb7610",
+    "models/gru/weights.pt": "d00c47ce6e4019497a57ecbfb91c5eae8db20554ba9249ad33982dbe1b5e5b6e",
+    "models/lstm/weights.pt": "1bf9a910c98d06d82d9a4ee454b7a82bc3e5a93f98ce34476b523b7138e6c3b9",
+    "models/gru/scaler.json": "72d36232e8cd37d8a03da460e6248674b1bdace05ca07deb416ed35f700ac185",
+    "models/lstm/scaler.json": "72d36232e8cd37d8a03da460e6248674b1bdace05ca07deb416ed35f700ac185",
+    "models/weather_exploratory/model.json": "9ce47a31e5ad7d84b20b5273c7498c669bcc56d321996b757cf8d2422cc7d95c",
+    "config/forecasting_protocol.json": "30bb5168a841ef2c7de4c30b398b790308cf3696e294cf13a45e6d06a0125ead",
+    "config/feature_dictionary.json": "c7865c7c73dea1cf8ffafa13ffe7d20c8b74c4df12a1a7aa12fab1c9cb042e79"
+  },
+  "hyperparameter_or_model_changes_after_test": false
+}

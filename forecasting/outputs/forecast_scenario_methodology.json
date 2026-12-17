@@ -1,0 +1,20 @@
+{
+  "forecast_origin": "2010-11-25",
+  "first_target_date": "2010-11-26",
+  "last_target_date": "2010-12-25",
+  "selected_model": "LSTM",
+  "point_30day_kwh": 1019.8728377535062,
+  "scenario_30day_p10_kwh": 968.9431230413119,
+  "scenario_30day_p90_kwh": 1064.3432391562128,
+  "scenario_count": 92,
+  "method": "Add each complete primary95% validation residual path to the historical demonstration point forecast and floor daily energy at zero; aggregate each path before taking total percentiles.",
+  "meaning": "Illustrative empirical residual-path scenarios, not a calibrated confidence/prediction interval or a promised coverage level.",
+  "limitations": [
+    "Validation windows overlap and are not independent.",
+    "Primary95% validation labels include106 estimated target elements.",
+    "Validation-selected residuals are not an untouched calibration sample.",
+    "Residual patterns may shift between seasons.",
+    "Source household is historical France, not present-day Jordan."
+  ],
+  "tariff_handoff": "Apply verified tariff rules to each coherent scenario path aligned with the actual billing period; no JOD figures are computed in Phase3."
+}

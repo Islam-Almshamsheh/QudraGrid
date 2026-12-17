@@ -1,0 +1,15 @@
+{
+  "source_chronological_unique_minutes": true,
+  "source_minute_continuity": true,
+  "full_daily_calendar_preserved": true,
+  "original_counts_recomputed_match": true,
+  "fully_original_input_totals_match_labels": true,
+  "labels_unchanged": true,
+  "all30_labels_inside_partition": true,
+  "same_origins_all_methods": true,
+  "no_nonfinite_training_features_or_labels": true,
+  "causal_reconstruction_past_only": true,
+  "sample_counts_match_phase2_audit": true,
+  "no_future_quality_predictors": true,
+  "no_model_fitted_in_preparation": true
+}

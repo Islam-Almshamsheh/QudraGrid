@@ -1,0 +1,32 @@
+{
+  "task_metadata_type": "random",
+  "metadata_label_explanation": "Framework default when time_on is unset; it does not construct the explicit supplied splits. Original metadata preserved.",
+  "actual_split": "Explicit original-only chronological index lists passed to UserTask.create_task; no internal validation or bagging in AGModelWrapper.",
+  "checks": {
+    "train_features_match_explicit_chronological_source": true,
+    "train_targets_match_original_only_source": true,
+    "validation_features_match_explicit_chronological_source": true,
+    "validation_targets_match_original_only_source": true,
+    "cached_evidence_unmodified": true,
+    "training_target_dates_precede_validation": true
+  },
+  "bounds": {
+    "train": {
+      "rows": 21045,
+      "first_target": "2007-01-15",
+      "last_target": "2009-08-12",
+      "first_frame_index": 0,
+      "last_frame_index": 21044
+    },
+    "validation": {
+      "rows": 2654,
+      "first_target": "2009-09-20",
+      "last_target": "2010-03-19",
+      "first_frame_index": 21045,
+      "last_frame_index": 23698
+    }
+  },
+  "cache_sha256": {
+    "QudraGrid_daily_30day_chronological_vali-ac47b7d21506.pkl": "a1f760d06472d32e61f7abbc0eb8047fdb8ed3271d1da92f8c24f27f0be9bcf2"
+  }
+}

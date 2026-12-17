@@ -1,0 +1,26 @@
+{
+  "python": "3.12.16",
+  "versions": {
+    "tabarena": "0.1.0",
+    "catboost": "1.2.10",
+    "autogluon.tabular": "1.6.3",
+    "autogluon.core": "1.6.3",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3"
+  },
+  "package_install": "tabarena==0.1.0 from PyPI; no modifications to framework source",
+  "framework_source_hashes": {
+    "tabarena.benchmark.task.user_task.UserTask": "871a2e996f83a1b334a7035349cabd98e232c7562bfab0d8cf99a02349c86ba1",
+    "tabarena.benchmark.experiment.experiment_runner.ExperimentRunner": "d04b09886ca02f1ce58ba1694dfcfaa06854787b2d56ae70d811ddea24e0cfd3",
+    "tabarena.benchmark.exec_models.autogluon.AGModelWrapper": "8879b017e341c4b07a75857d30d28e01f5f73a8f8e03eae00cf319c9b2ad2299"
+  },
+  "official_references": [
+    "https://github.com/autogluon/tabarena",
+    "https://github.com/autogluon/tabarena/blob/main/examples/benchmarking/run_quickstart_tabarena_custom_datasets.py",
+    "https://github.com/autogluon/tabarena/blob/main/examples/advanced/run_quickstart_tabarena_model_without_bagging.py",
+    "https://github.com/autogluon/tabarena/blob/main/examples/advanced/run_tabarena_model_on_your_data.py"
+  ],
+  "source_note": "The pinned installed release is executed. Current official examples explain the API but are not themselves the installed implementation."
+}

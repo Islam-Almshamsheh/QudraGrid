@@ -1,0 +1,9 @@
+task_id,task,status,evidence
+3.1,30-day formulation and chronological data splits,Completed and executed,config/forecasting_protocol.json; data/forecast_daily_modeling_calendar.csv; outputs/shared_sample_counts.csv
+3.2,Causal features and sequence preparation,Completed and executed,src/prepare_data.py; config/feature_dictionary.json; outputs/independent_data_protocol_audit.json
+3.3,Weekly Seasonal Naive baseline,Completed and executed,src/tree_models.py; models/seasonal_naive/config.json; outputs/seasonal_naive_test_predictions.csv
+3.4,XGBoost development,Completed and executed,models/xgboost/model.json; outputs/xgboost_tuning_results.csv; outputs/xgboost_selection.json
+3.5,Distinct tabular model through actual TabArena,Completed and executed,models/tabarena/selected_tabarena_wrapper.joblib; outputs/tabarena_completion.json
+3.6,GRU development,Completed and executed,models/gru/weights.pt; models/gru/configuration.json; outputs/recurrent_final_audit.json
+3.7,LSTM development,Completed and executed,models/lstm/weights.pt; models/lstm/configuration.json; outputs/recurrent_final_audit.json
+3.8,"Evaluation, frozen selection and final held-out test",Completed and executed,config/selection_freeze.json; outputs/metrics_overall.csv; outputs/metrics_by_horizon.csv; outputs/independent_model_acceptance.json

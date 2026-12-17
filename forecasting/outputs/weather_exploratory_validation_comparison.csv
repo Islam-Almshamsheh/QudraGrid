@@ -1,0 +1,3 @@
+partition,population,without_weather_mae_kwh,with_weather_mae_kwh,without_weather_rmse_kwh,with_weather_rmse_kwh,mae_change_percent,prediction_count,asof_provenance_certified
+validation,primary_95pct,4.801631282729469,4.836247134502982,6.261579158643945,6.269762762931397,0.72091857402754,2760,False
+validation,original_only,4.764303936322532,4.802991656181376,6.255509920612719,6.267365602335934,0.8120329931911576,2654,False

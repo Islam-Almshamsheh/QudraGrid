@@ -1,0 +1,11 @@
+{
+  "depth": 4,
+  "iterations": 250,
+  "learning_rate": 0.05,
+  "l2_leaf_reg": 5.0,
+  "loss_function": "RMSE",
+  "random_seed": 1701,
+  "thread_count": 2,
+  "allow_writing_files": false,
+  "boosting_type": "Plain"
+}

@@ -1,0 +1,14 @@
+metric,value
+eligible_days,1417
+total_energy_in_primary_cohort_kwh,37124.50731666667
+mean_daily_energy_kwh,26.199370018819103
+median_daily_energy_kwh,25.937566666666665
+std_daily_energy_kwh,10.002890185977998
+coefficient_of_variation_pct,38.17988821407876
+p05_daily_energy_kwh,9.186873333333333
+p95_daily_energy_kwh,43.98695333333333
+minimum_daily_energy_kwh,4.171633333333333
+minimum_date,2008-08-25
+maximum_daily_energy_kwh,79.55643333333333
+maximum_date,2006-12-23
+mean_active_power_kw,1.0916404174507959

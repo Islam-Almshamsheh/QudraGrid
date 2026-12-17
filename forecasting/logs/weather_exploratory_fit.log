@@ -1,0 +1,24 @@
+[
+  {
+    "partition": "validation",
+    "population": "primary_95pct",
+    "without_weather_mae_kwh": 4.801631282729469,
+    "with_weather_mae_kwh": 4.836247134502982,
+    "without_weather_rmse_kwh": 6.261579158643945,
+    "with_weather_rmse_kwh": 6.269762762931397,
+    "mae_change_percent": 0.72091857402754,
+    "prediction_count": 2760,
+    "asof_provenance_certified": false
+  },
+  {
+    "partition": "validation",
+    "population": "original_only",
+    "without_weather_mae_kwh": 4.764303936322532,
+    "with_weather_mae_kwh": 4.802991656181376,
+    "without_weather_rmse_kwh": 6.255509920612719,
+    "with_weather_rmse_kwh": 6.267365602335934,
+    "mae_change_percent": 0.8120329931911576,
+    "prediction_count": 2654,
+    "asof_provenance_certified": false
+  }
+]

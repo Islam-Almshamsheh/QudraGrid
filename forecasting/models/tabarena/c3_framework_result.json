@@ -1,0 +1,35 @@
+{
+  "time_train_s": 1.4692764282226562,
+  "time_infer_s": 0.017673015594482422,
+  "memory_usage": {
+    "peak_mem_cpu": 369971200,
+    "min_mem_cpu": 352272384,
+    "peak_mem_gpu": null,
+    "peak_mem_gpu_reserved": null,
+    "min_mem_gpu": null,
+    "min_mem_gpu_reserved": null,
+    "gpu_tracking_enabled": false
+  },
+  "metric_error": 5.831766211577786,
+  "task_metadata": {
+    "tid": 870221961,
+    "name": "QudraGrid_daily_30day_chronological_validation",
+    "fold": 0,
+    "repeat": 0,
+    "sample": 0,
+    "split_idx": 0
+  },
+  "framework": "TabArena_CatBoost_c3",
+  "problem_type": "regression",
+  "metric": "mean_absolute_error",
+  "simulation_artifacts": null,
+  "experiment_metadata": {
+    "experiment_cls": "ExperimentRunner",
+    "method_cls": "AGModelWrapper",
+    "time_start": 1796499113.169413,
+    "time_end": 1796499114.668251,
+    "total_duration": 1.498837947845459,
+    "time_start_str": "2026-12-05 19:31:53",
+    "time_warmup_s": null
+  }
+}

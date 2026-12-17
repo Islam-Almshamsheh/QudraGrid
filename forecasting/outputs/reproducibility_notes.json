@@ -1,0 +1,153 @@
+{
+  "purpose": "Reproduction and read-only verification instructions for the delivered Phase 3 run.",
+  "default_command": "python run_phase3.py",
+  "default_behavior": "Read-only hash, chronology, and metric verification; no dependencies installed and no models trained.",
+  "training_command_requires": "reproduce --workdir NEW_DIRECTORY; destination must be absent/empty and separate from the delivered package.",
+  "separate_environments": {
+    "core": {
+      "requirements": "config/requirements_core.txt",
+      "role": "Integration, figures, HTML, verification notebook"
+    },
+    "tree": {
+      "requirements": "config/requirements_tree.txt",
+      "primary_package": "xgboost-cpu==3.4.1"
+    },
+    "tabarena": {
+      "requirements": "config/requirements_tabarena.txt",
+      "primary_packages": [
+        "tabarena==0.1.0",
+        "catboost==1.2.10",
+        "autogluon.tabular==1.6.3"
+      ]
+    },
+    "recurrent": {
+      "requirements": "config/requirements_recurrent.txt",
+      "primary_package": "torch==2.15.0+cpu"
+    }
+  },
+  "dependency_installation": "Only with explicit --install-dependencies; four independent local virtual environments.",
+  "prepared_input_sha256": {
+    "data/forecast_daily_modeling_calendar.csv": "0b9fa49c20dff4234524e769d3c08eca092941c737b87cfcb0c2eaef95aff89b",
+    "data/metadata_inference.csv": "8f2f2113f13574ca32bd89a7b161d78388ff84017d77c47a633a0888cca514f0",
+    "data/metadata_test.csv": "8e82d6c8a23e5ef42398213a47fb96f49c97432ba15248206e8cd53d3bc9c489",
+    "data/metadata_train.csv": "ccc13d5f1df0108d5a80c6dcd880937ac7e0f753accdb8527d1321d19beb6d07",
+    "data/metadata_validation.csv": "facf2b8f90c8415e0aeb574b861ae9be36b52b17ce266bdca09c28dc31a771fb",
+    "data/shared_inference.npz": "d571081038878fb1e2968fd4d95dfceeacc4ec29a54c30d8f272e59b7db176a5",
+    "data/shared_test.npz": "3e67025d9e4c8a5662c546f5794a2604a1971c089f47aefb3d7b4e435a6c3f3f",
+    "data/shared_train.npz": "e2beb45f68bc0ddcc92925273e866133319b8b41ec6edfd7b27ecb02dcf55049",
+    "data/shared_validation.npz": "158ddc7aea747ee46b9ad52031029090878abd2e20e14815663e8402c1d1b557",
+    "data/tabular_inference.csv": "bb6bf4cefb17dcec9ef1bbb51676cd924d5660bfa882f5e1f87a1c981e72f28f",
+    "data/tabular_test.csv": "7e94fa09b01a739b28356dd6e36d003e0af10aff4cdf0945cb662b1beaf3d18f",
+    "data/tabular_train.csv": "862216fba7cf25eef44d69440d811a74781b4159b4aadeea17307f79fe3dbfda",
+    "data/tabular_validation.csv": "8a73245f31070966cb3fa8bfcc0fef759422a9f004c5ccb6424c513b11c55988",
+    "data/weather_daily_utc.csv": "bb9fabab817bd6320c75bd44ef41e02df73b47aac2661ce8eef5827366bf8ca7",
+    "data/weather_features_by_origin.csv": "c413cab1a95e73a54f75b92e851582895593cd1656b6a5d94487c0e32f1412cd"
+  },
+  "raw_electricity_source_sha256": "514bcd379bf31217ea670bfd72131dbe55968f1c68ab9dd040f59c6ca8acc901",
+  "raw_source_rebuild": "Optional --phase2-dir, source hashes must match; decoded arrays and CSV values are compared before training.",
+  "full_minute_source_location": "Unchanged Phase 2 package; intentionally not duplicated inside the Phase 3 modeling package.",
+  "documentation_rebuild": "--build-documents runs real HTML/notebook builders and executes frozen-artifact verification cells without refitting after test.",
+  "weather_reproduction": "Included fixed retrospective ablation is reproduced; no operational as-of availability claim.",
+  "selection_and_training_mask": "Fully original target elements only; full common-origin primary predictions preserved.",
+  "metric_verification_tolerance": {
+    "absolute": 1e-08,
+    "relative": 1e-09
+  },
+  "retraining_diagnostic_prediction_tolerance_kwh": 0.0001,
+  "tolerance_limitation": "Fresh training is not guaranteed bitwise identical across operating systems, hardware, compilers, or dependency versions. Larger differences require investigation.",
+  "test_reuse_limitation": "Reproducing published results is not new independent held-out evidence; no tuning on delivered test outcomes.",
+  "fresh_reproduction_training_executed_during_documentation_update": false,
+  "orchestrator_verification_status": "passed read-only verification, environment import checks, command dry-run, and overwrite refusal; no fresh training was rerun.",
+  "orchestrator_checks": {
+    "read_only_passed": 78,
+    "read_only_total": 78,
+    "new_workdir_dry_run_created_no_directory": true,
+    "dry_run_stages": 17,
+    "same_directory_reproduction_refused": true,
+    "environment_import_preflight": {
+      "core": {
+        "interpreter": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "import_check": {
+          "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+          "imports": [
+            "numpy",
+            "pandas",
+            "matplotlib",
+            "seaborn",
+            "nbformat",
+            "nbclient",
+            "IPython"
+          ],
+          "versions": {
+            "numpy": "2.3.5",
+            "pandas": "2.2.3",
+            "matplotlib": "3.10.8",
+            "seaborn": "0.13.2"
+          }
+        },
+        "principal_versions_match": true
+      },
+      "tree": {
+        "interpreter": "/workspace/scratch/ae48bac4f4b8/work/phase3_tree_env/bin/python",
+        "import_check": {
+          "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+          "imports": [
+            "numpy",
+            "pandas",
+            "sklearn",
+            "xgboost"
+          ],
+          "versions": {
+            "numpy": "2.3.5",
+            "pandas": "2.2.3",
+            "scikit-learn": "1.8.0",
+            "xgboost-cpu": "3.4.1"
+          }
+        },
+        "principal_versions_match": true
+      },
+      "tabarena": {
+        "interpreter": "/workspace/scratch/ae48bac4f4b8/work/phase3_tab_env/bin/python",
+        "import_check": {
+          "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+          "imports": [
+            "numpy",
+            "pandas",
+            "tabarena",
+            "catboost",
+            "joblib",
+            "autogluon.tabular"
+          ],
+          "versions": {
+            "numpy": "2.3.5",
+            "pandas": "2.2.3",
+            "tabarena": "0.1.0",
+            "catboost": "1.2.10",
+            "autogluon.tabular": "1.6.3"
+          }
+        },
+        "principal_versions_match": true
+      },
+      "recurrent": {
+        "interpreter": "/workspace/scratch/ae48bac4f4b8/work/phase3_rnn_env/bin/python",
+        "import_check": {
+          "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+          "imports": [
+            "numpy",
+            "pandas",
+            "sklearn",
+            "torch"
+          ],
+          "versions": {
+            "numpy": "2.3.5",
+            "pandas": "2.2.3",
+            "scikit-learn": "1.8.0",
+            "torch": "2.15.0+cpu"
+          }
+        },
+        "principal_versions_match": true
+      }
+    }
+  },
+  "principal_environment_versions_verified": true
+}
