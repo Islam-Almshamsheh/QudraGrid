@@ -4,6 +4,7 @@ Python computes every number (build_facts). The LLM only chooses topics and
 phrases sentences. Every answer is validated, cached, and falls back to the
 static text if anything fails. Backend order: Ollama (local) -> Gemini -> static.
 """
+
 import json
 import os
 import re
@@ -16,7 +17,7 @@ import streamlit as st
 # Change this whenever you edit SYSTEM or _is_safe, otherwise the cache keeps old answers.
 PROMPT_VERSION = "v7"
 MIN_NUMERIC = 3  # at least this many recommendations must quote a number from the data
-MIN_ITEMS = 4   # accept 4 or 5 valid recommendations; bad items are dropped, not the whole answer
+MIN_ITEMS = 4  # accept 4 or 5 valid recommendations; bad items are dropped, not the whole answer
 
 # ---- Local model (Ollama) ----
 OLLAMA_URL = "http://localhost:11434/api/chat"
@@ -46,9 +47,12 @@ Rules:
 - When comparing weekend and weekday, give BOTH numbers, each with "kWh per day".
 - Return JSON only: [{"title": "...", "description": "...", "based_on": "..."}]"""
 
-LOCAL_SYSTEM = SYSTEM + """
+LOCAL_SYSTEM = (
+    SYSTEM
+    + """
 Return a JSON object exactly like:
 {"recommendations": [{"title": "...", "description": "...", "based_on": "..."}]}"""
+)
 
 
 def build_facts(phase2_dir="data/phase2", forecast_total=None):
@@ -59,7 +63,9 @@ def build_facts(phase2_dir="data/phase2", forecast_total=None):
     key = wk.columns[0]
     weekday = float(wk.loc[wk[key].astype(str) == "False", "mean"].iloc[0])
     weekend = float(wk.loc[wk[key].astype(str) == "True", "mean"].iloc[0])
-    season = pd.read_csv(d / "seasonal_daily_consumption_profile.csv").set_index("season")
+    season = pd.read_csv(d / "seasonal_daily_consumption_profile.csv").set_index(
+        "season"
+    )
 
     facts = {
         "top_use_hours": [f"{int(h):02d}:00" for h in top["hour"]],
@@ -70,8 +76,10 @@ def build_facts(phase2_dir="data/phase2", forecast_total=None):
         "summer_avg_kwh_per_day": round(float(season.loc["Summer", "mean"]), 2),
         # TODO: read these from the Phase 2 Task 2.4 output file instead of typing them.
         "sub_metering_share_pct": {
-            "Kitchen": 6.16, "Laundry": 7.13,
-            "Water Heater / AC": 35.52, "Remaining Household Use": 51.19,
+            "Kitchen": 6.16,
+            "Laundry": 7.13,
+            "Water Heater / AC": 35.52,
+            "Remaining Household Use": 51.19,
         },
         "forecast_30d_kwh": round(float(forecast_total), 2) if forecast_total else None,
     }
@@ -154,8 +162,10 @@ def _validate(recs, facts_json):
     good = good[:5]
     with_numbers = sum(1 for _, d in good if _numbers(d))
     if good and with_numbers < MIN_NUMERIC:
-        problems.append(f"only {with_numbers} descriptions quote a number from the JSON; "
-                        f"at least {MIN_NUMERIC} must")
+        problems.append(
+            f"only {with_numbers} descriptions quote a number from the JSON; "
+            f"at least {MIN_NUMERIC} must"
+        )
         return [], problems
     return good, problems
 
@@ -196,10 +206,14 @@ def _call_ollama(facts_json):
         # tell the model what was wrong and let it try again
         messages += [
             {"role": "assistant", "content": text},
-            {"role": "user", "content": (
-                f"Rejected: {reason}. Rewrite all 5 recommendations fixing this. "
-                "Use ONLY numbers that appear in the JSON, exactly as given, and a based_on "
-                "that is a field name of the JSON. Return the same JSON format.")},
+            {
+                "role": "user",
+                "content": (
+                    f"Rejected: {reason}. Rewrite all 5 recommendations fixing this. "
+                    "Use ONLY numbers that appear in the JSON, exactly as given, and a based_on "
+                    "that is a field name of the JSON. Return the same JSON format."
+                ),
+            },
         ]
     raise ValueError("Ollama: " + " || ".join(problems))
 
@@ -244,24 +258,22 @@ def _call_gemini(facts_json):
             good, bad = _validate(recs, facts_json)
             if len(good) >= MIN_ITEMS:
                 return good
-            problems.append(f"{model}: " + ("; ".join(bad) or "too few recommendations"))
+            problems.append(
+                f"{model}: " + ("; ".join(bad) or "too few recommendations")
+            )
     raise ValueError("Gemini: " + " || ".join(problems))
 
 
 def _call_llm(facts_json):
-    errors = []
-    try:
-        return _call_ollama(facts_json)              # 1) local model
-    except Exception as e:
-        errors.append(str(e))
+    # Use Gemini on Streamlit Cloud when an API key is available.
     if _api_key():
-        try:
-            return _call_gemini(facts_json)          # 2) Gemini fallback
-        except Exception as e:
-            errors.append(str(e))
-    else:
-        errors.append("Gemini skipped (no API key set)")
-    raise ValueError(" ## ".join(errors))
+        return _call_gemini(facts_json)
+
+    # Only use Ollama when explicitly enabled locally.
+    if os.environ.get("USE_LOCAL_OLLAMA") == "1":
+        return _call_ollama(facts_json)
+
+    raise ValueError("No AI provider configured")
 
 
 @st.cache_data(ttl=3600, show_spinner="Preparing recommendations...")
@@ -274,5 +286,8 @@ def get_recommendations(facts, fallback):
     try:
         return _cached(json.dumps(facts, sort_keys=True), PROMPT_VERSION), True
     except Exception as e:
-        st.warning(f"LLM unavailable, showing default text. Reason: {e}")
+        st.info(
+            "AI recommendations are temporarily unavailable. "
+            "Showing default suggestions."
+        )
         return fallback, False
